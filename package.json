@@ -1,0 +1,99 @@
+{
+  "name": "tab-notes",
+  "displayName": "Tab Notes",
+  "description": "Annotate your open tabs with a note so you never forget why a file is open.",
+  "version": "0.1.0",
+  "publisher": "your-publisher-name",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/tab-notes"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["tabs", "notes", "annotation", "productivity", "bookmarks"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tab-notes.setNote",
+        "title": "Tab Notes: Set Note for Current Tab",
+        "icon": "$(note)"
+      },
+      {
+        "command": "tab-notes.clearNote",
+        "title": "Tab Notes: Clear Note for Current Tab"
+      },
+      {
+        "command": "tab-notes.showAll",
+        "title": "Tab Notes: Show All Annotated Tabs"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "tab-notes.setNote",
+        "key": "ctrl+alt+k",
+        "mac": "cmd+alt+k",
+        "when": "editorFocus"
+      },
+      {
+        "command": "tab-notes.clearNote",
+        "key": "ctrl+alt+l",
+        "mac": "cmd+alt+l",
+        "when": "editorFocus"
+      },
+      {
+        "command": "tab-notes.showAll",
+        "key": "ctrl+alt+o",
+        "mac": "cmd+alt+o"
+      }
+    ],
+    "menus": {
+      "editor/title/context": [
+        {
+          "command": "tab-notes.setNote",
+          "group": "navigation"
+        },
+        {
+          "command": "tab-notes.clearNote",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Tab Notes",
+      "properties": {
+        "tab-notes.statusBarIcon": {
+          "type": "string",
+          "default": "note",
+          "enum": ["note", "tag", "comment-discussion", "pencil", "bookmark"],
+          "description": "Icon shown in the status bar when a tab has a note."
+        },
+        "tab-notes.statusBarTone": {
+          "type": "string",
+          "default": "warning",
+          "enum": ["warning", "info", "neutral"],
+          "description": "Background tone for the status bar note indicator."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.3.0"
+  }
+}
